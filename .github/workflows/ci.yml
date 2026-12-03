@@ -1,3 +1,4 @@
+```yaml
 name: CI/CD
 
 on:
@@ -84,4 +85,5 @@ jobs:
         run: |
           ssh -i ~/.ssh/deploy_key -p "$VPS_SSH_PORT" \
             "$VPS_USER@$VPS_HOST" \
-            'cd ~/apps/server-management && npm ci && npm run build && pm2 startOrReload ecosystem.config.js --update-env && pm2 save'
+            'export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && cd ~/apps/server-management && npm ci && npm run build && pm2 startOrReload ecosystem.config.js --update-env && pm2 save'
+```
